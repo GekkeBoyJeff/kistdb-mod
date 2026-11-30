@@ -194,7 +194,7 @@ final class Extra {
 				1, "Well Done", 10, "Flame-Grilled");
 		ladder(c, "dood.water", Items.KELP, "Drown %,d times", Deaths.by("drown"), 1, r(U, R), 10, "Sleeps With the Fishes", 50, "Gills Pending");
 		ladder(c, "dood.vlucht", Items.ELYTRA, "Fly into a wall %,d times", Deaths.by("fly_into_wall"), 1, r(R), 10, "Brakes Not Included");
-		ladder(c, "dood.niets", Items.ENDER_EYE, "Fall out of the world %,d times", Deaths.by("out_of_world"), 1, r(R), 5, "Void Regular");
+		ladder(c, "dood.niets", Items.ENDER_EYE, "Fall out of the world %,d times", Deaths.by("out_of_world"), 1, r(R), 5, "Void Commuter");
 		ladder(c, "dood.verdord", Items.WITHER_ROSE, "Wither away (the effect, not the boss)", Deaths.by("wither"), 1, r(U), 1, "Wilted");
 		ladder(c, "dood.drankje", Items.SPLASH_POTION, "Be finished off by a potion of your own", Deaths.by("own_magic"), 1, r(U), 1,
 				"Potion Commotion");

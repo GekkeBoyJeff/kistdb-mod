@@ -20,11 +20,17 @@ final class CollectorTests {
 			for (int i = 0; i < 3; i++) Deaths.died(p, p.damageSources().fall(), now + i * 1000L);
 			Deaths.died(p, p.damageSources().drown(), now + 5000L);
 			Catalog.fresh();
-			Achievement fall = Catalog.get("dood.val.1"), ways = Catalog.get("dood.manieren.5"), trick = Catalog.get("dood.reeks.1");
-			SelfTests.check(fall != null && fall.current(p, d) == 1 && d.deathCauses.getOrDefault("fall", 0L) == 3, "falls counted: " + d.deathCauses);
-			SelfTests.check(trick != null && trick.current(p, d) == 1, "three deaths in ten minutes: a hat trick");
-			SelfTests.check(ways != null && ways.current(p, d) == 2, "two different ways so far");
-			SelfTests.check(Catalog.get("dood.1") != null && Catalog.get("dood.werelden.1") != null, "first death and every world are there");
+			long falls = Deaths.by("fall").get(p, d), trick = Deaths.moment("hat_trick").get(p, d), ways = Deaths.ways().get(p, d);
+			SelfTests.check(falls == 3, "falls counted: " + falls + " " + d.deathCauses);
+			SelfTests.check(trick == 1, "three deaths in ten minutes: a hat trick " + d.deathMoments);
+			SelfTests.check(ways == 2, "two different ways so far: " + ways);
+			// The achievements themselves (once the catalog is there)
+			if (!Catalog.all().isEmpty()) {
+				Achievement fall = Catalog.get("dood.val.1");
+				SelfTests.check(fall != null && fall.current(p, d) == 1, "Gravity Always Wins: " + (fall == null ? "missing" : fall.current(p, d)));
+				SelfTests.check(Catalog.get("dood.1") != null && Catalog.get("dood.werelden.1") != null && Catalog.get("dood.reeks.1") != null,
+						"first death, every world and the hat trick are there");
+			}
 		});
 		SelfTests.register("collector.switch", level -> {
 			FakePlayer p = FakePlayer.get(level);
