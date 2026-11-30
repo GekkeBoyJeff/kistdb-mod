@@ -1903,7 +1903,9 @@ public final class Screens implements FabricClientGameTest {
 				server.runOnServer(s -> nl.libreria.core.gui.TopCard.hide(player, "welcome"));
 			});
 			menu(ctx, server, player, "window_death_recap", p -> {
-				nl.libreria.core.DeathRecap.onDeath(p);
+				// A dozen deaths, the last one a fall (as if it happened)
+				p.awardStat(net.minecraft.stats.Stats.DEATHS, 12);
+				nl.libreria.core.DeathRecap.onDeath(p, p.damageSources().fall());
 				nl.libreria.core.DeathRecap.open(p);
 			});
 			safe("leaderboard_and_tab", () -> {

@@ -1,2 +1,4 @@
-eu.pb4.polymer.core.api.item.PolymerItem
-net.minecraft.world.item.Item$Properties
++net.minecraft.server.level.ServerLevel
+net.minecraft.server.MinecraftServer
+net.minecraft.server.dedicated.DedicatedServer
+net.minecraft.world.damagesource.DamageSource

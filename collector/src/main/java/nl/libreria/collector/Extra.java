@@ -185,6 +185,37 @@ final class Extra {
 		ladder(c, "dood.guardian", Items.PRISMARINE_CRYSTALS, "Be killed by a guardian", killedBy("guardian", "elder_guardian"), 1, r(C),
 				1, "Laser Tag");
 		ladder(c, "dood.shulker", Items.SHULKER_SHELL, "Be killed by a shulker", killedBy("shulker", "shulker_bullet"), 1, r(U), 1, "Homing In");
+		// Not by a mob: what the world does to you (the first drowning, cactus, void… are secrets; these come on top)
+		ladder(c, "dood.val", Items.FEATHER, "Fall to your death|Fall to your death %,d times", Deaths.by("fall"), 1, r(C, U, R),
+				1, "Gravity Always Wins", 10, "Frequent Faller", 50, "Professional Pancake");
+		ladder(c, "dood.lava", Items.LAVA_BUCKET, "Die in lava|Die in lava %,d times", Deaths.by("lava"), 1, r(C, U), 1, "Hot Tub Mishap",
+				10, "Extra Crispy");
+		ladder(c, "dood.vuur", Items.CAMPFIRE, "Burn to death|Burn to death %,d times", Deaths.by("in_fire", "on_fire", "campfire"), 1, r(C, U),
+				1, "Well Done", 10, "Flame-Grilled");
+		ladder(c, "dood.water", Items.KELP, "Drown %,d times", Deaths.by("drown"), 1, r(U, R), 10, "Sleeps With the Fishes", 50, "Gills Pending");
+		ladder(c, "dood.vlucht", Items.ELYTRA, "Fly into a wall %,d times", Deaths.by("fly_into_wall"), 1, r(R), 10, "Brakes Not Included");
+		ladder(c, "dood.niets", Items.ENDER_EYE, "Fall out of the world %,d times", Deaths.by("out_of_world"), 1, r(R), 5, "Void Regular");
+		ladder(c, "dood.verdord", Items.WITHER_ROSE, "Wither away (the effect, not the boss)", Deaths.by("wither"), 1, r(U), 1, "Wilted");
+		ladder(c, "dood.drankje", Items.SPLASH_POTION, "Be finished off by a potion of your own", Deaths.by("own_magic"), 1, r(U), 1,
+				"Potion Commotion");
+		ladder(c, "dood.drietand", Items.TRIDENT, "Be skewered by a trident", Deaths.by("trident"), 1, r(U), 1, "Forked Over");
+		ladder(c, "dood.knots", Items.MACE, "Be smashed by a mace", Deaths.by("mace_smash"), 1, r(R), 1, "Flattened");
+		ladder(c, "dood.parel", Items.ENDER_PEARL, "Die from your own ender pearl", Deaths.by("ender_pearl"), 1, r(R), 1, "Pearl Jammed");
+		ladder(c, "dood.rand", Items.COMPASS, "Die outside the world border", Deaths.by("outside_border"), 1, r(E), 1, "Edge of the World");
+		// The collection: every way there is
+		ladder(c, "dood.manieren", Items.WITHER_SKELETON_SKULL, "Die in %,d different ways", Deaths.ways(), 1, r(U, R, E),
+				5, "Variety Pack", 10, "Connoisseur of Calamity", 20, "Death Collector");
+		ladder(c, "dood.werelden", Items.END_PORTAL_FRAME, "Die in the Overworld, the Nether and the End", Deaths.everyWorld(), 1, r(R), 1,
+				"World Tour of Pain");
+		// Odd moments
+		ladder(c, "dood.reeks", Items.CLOCK, "Die three times within ten minutes", Deaths.moment("hat_trick"), 1, r(U), 1, "Hat Trick");
+		ladder(c, "dood.dag", Items.PAPER, "Die ten times in one day", Deaths.moment("bad_day"), 1, r(R), 1, "Rough Day at the Office");
+		ladder(c, "dood.netherite", Items.NETHERITE_CHESTPLATE, "Die in a full set of netherite", Deaths.moment("netherite"), 1, r(R), 1,
+				"All Dressed Up, Nowhere to Live");
+		ladder(c, "dood.totem", Items.TOTEM_OF_UNDYING, "Die with a totem in your bag instead of in your hand", Deaths.moment("totem"), 1, r(R),
+				1, "Totem in the Backpack");
+		ladder(c, "dood.vol", Items.CHEST, "Die with every slot of your inventory full", Deaths.moment("full"), 1, r(U), 1, "Packed for Nothing");
+		ladder(c, "dood.nieuw", Items.OAK_SAPLING, "Die in your first hour here", Deaths.moment("new"), 1, r(C), 1, "Rough Start");
 	}
 
 	private static void farming() {

@@ -98,6 +98,15 @@ public final class CollectorMod implements ModInitializer {
 		public String lastDay = "";
 		public int streak;
 		public int bestStreak;
+		/** How you died: Minecraft's kinds of damage ("fall", "lava"…) and how often. */
+		public Map<String, Long> deathCauses = new HashMap<>();
+		/** The worlds you died in ("overworld", "the_nether", "the_end"). */
+		public Set<String> deathWorlds = new HashSet<>();
+		/** Odd deaths you had ("hat_trick", "bad_day", "netherite", "totem", "full", "new"). */
+		public Set<String> deathMoments = new HashSet<>();
+		/** When you last came back after dying, and your last deaths (epoch milliseconds). */
+		public long lastRespawn;
+		public List<Long> recentDeaths = new ArrayList<>();
 	}
 
 	public static final PlayerStore<Data> STORE = PlayerStore.create("libreria/collector", Data.class, Data::new, d -> {
@@ -117,6 +126,10 @@ public final class CollectorMod implements ModInitializer {
 		if (d.recordsHeld == null) d.recordsHeld = new HashSet<>();
 		if (d.lastDay == null) d.lastDay = "";
 		if (d.trophy == null) d.trophy = "";
+		if (d.deathCauses == null) d.deathCauses = new HashMap<>();
+		if (d.deathWorlds == null) d.deathWorlds = new HashSet<>();
+		if (d.deathMoments == null) d.deathMoments = new HashSet<>();
+		if (d.recentDeaths == null) d.recentDeaths = new ArrayList<>();
 	});
 
 	@Override
@@ -125,6 +138,7 @@ public final class CollectorMod implements ModInitializer {
 				"What you've done and what's still to do, in grades. Every one is within reach.");
 		Goals.init();
 		Secrets.init();
+		Deaths.init();
 		profileLines();
 		MODULE.hubEntry(Domain.PROGRESS, 25, Items.GOLD_BLOCK, "Records", nl.libreria.collector.gui.RecordsWindow::open,
 				"The server's records: the longest fall survived, the longest flight, the fastest, the farthest out. Who holds them?");
@@ -224,7 +238,10 @@ public final class CollectorMod implements ModInitializer {
 			Banner.tick(server);
 		});
 		ServerLifecycleEvents.SERVER_STOPPING.register(server -> Banner.clear());
-		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> Secrets.forget(handler.player.getUUID()));
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+			Secrets.forget(handler.player.getUUID());
+			Deaths.forget(handler.player.getUUID());
+		});
 		ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
 			if (!CollectorMod.MODULE.on()) return;
 			if (entity instanceof Villager baby) onVillagerAdded(level, baby);

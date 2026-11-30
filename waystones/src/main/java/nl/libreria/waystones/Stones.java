@@ -246,12 +246,25 @@ final class Stones {
 		return Services.land().filter(Services.Land::active).map(l -> l.ownerAt(level, s.pos())).orElse(null);
 	}
 
-	/** May open it to visitors (or close it): its land's owner, an operator. */
+	/**
+	 * May open it to visitors (or close it), and take someone off its list: where others can't click it by themselves
+	 * (claimed land, the world's spawn), whoever placed it, and an operator; one nobody placed (a village's), its land's
+	 * owner.
+	 */
 	static boolean mayOpenToVisitors(ServerPlayer p, Stone s) {
 		if (!(p.level() instanceof ServerLevel)) return false;
 		ServerLevel level = level(p.level().getServer(), s.dim);
-		UUID owner = level == null ? null : landOwner(level, s);
-		return owner != null && (owner.equals(p.getUUID()) || Ui.isOp(p));
+		if (level == null) return false;
+		UUID landOwner = landOwner(level, s);
+		if (landOwner == null && !atSpawn(level, s.pos())) return false;
+		if (Ui.isOp(p)) return true;
+		if (s.owner != null) return s.owner.equals(p.getUUID());
+		return p.getUUID().equals(landOwner);
+	}
+
+	/** In the world spawn's protected area: there only operators can click blocks (unless opened to visitors). */
+	static boolean atSpawn(ServerLevel level, BlockPos pos) {
+		return level.getServer().isUnderSpawnProtection(level, pos, net.fabricmc.fabric.api.entity.FakePlayer.get(level));
 	}
 
 	/** For claims: a waystone (its stone, altar or shrine) its land's owner opened to visitors. */

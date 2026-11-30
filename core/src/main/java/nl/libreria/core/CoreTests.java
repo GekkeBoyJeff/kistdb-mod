@@ -18,6 +18,16 @@ final class CoreTests {
 		// Every per-player store reads and saves in its folder, also one first used after the server started
 		SelfTests.register("core.stores", level -> SelfTests.check(PlayerStore.withoutFolder().isEmpty(),
 				"stores without their folder (they'd lose everything at a restart): " + PlayerStore.withoutFolder()));
+		// After dying: the death's number and a joke that fits
+		SelfTests.register("core.deaths", level -> {
+			java.util.function.BiFunction<String, String, DeathRecap.Death> death = (cause, killer) -> new DeathRecap.Death(Component.literal("x"),
+					"minecraft:overworld", net.minecraft.core.BlockPos.ZERO, cause, killer, Component.literal(killer.isEmpty() ? "" : "Vindicator"));
+			SelfTests.check(DeathRecap.quip(death.apply("fall", ""), 12).startsWith("Gravity"), "a fall gets its joke");
+			SelfTests.check(DeathRecap.quip(death.apply("fall", ""), 1).contains("first"), "the first death one of its own");
+			SelfTests.check(DeathRecap.quip(death.apply("mob_attack", "vindicator"), 7).equals("The vindicator sends its regards."),
+					"any other mob: " + DeathRecap.quip(death.apply("mob_attack", "vindicator"), 7));
+			SelfTests.check(Completion.counter("deaths") != null, "a top list of deaths");
+		});
 		SelfTests.register("core.bedrock", level -> {
 			FakePlayer p = FakePlayer.get(level, new com.mojang.authlib.GameProfile(UUID.randomUUID(), "Bedrock"));
 			UUID id = p.getUUID();

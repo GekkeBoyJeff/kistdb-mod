@@ -164,6 +164,17 @@ final class WaystonesTests {
 				SelfTests.check(click.get() == net.minecraft.world.InteractionResult.PASS, "opened to visitors: they can");
 				guest.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.COBBLESTONE));
 				SelfTests.check(click.get() == net.minecraft.world.InteractionResult.FAIL, "but they can't build against it");
+				// Sneaking with something in hand, Minecraft uses the item, not the waystone: no fire on someone's land
+				guest.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.FLINT_AND_STEEL));
+				guest.setShiftKeyDown(true);
+				SelfTests.check(click.get() == net.minecraft.world.InteractionResult.FAIL, "nor sneak with flint and steel at it");
+				guest.setShiftKeyDown(false);
+				guest.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+				// Whoever placed it switches it, not the land's owner (a waystone of someone they trust)
+				UUID placer = s.owner;
+				s.owner = guest.getUUID();
+				SelfTests.check(Stones.mayOpenToVisitors(guest, s) && !Stones.mayOpenToVisitors(owner, s), "only whoever placed it switches it");
+				s.owner = placer;
 				// Its window: the switch, and who has it on their list (take off, give back)
 				Stones.discover(guest, s);
 				String one = new WaystoneCanvas.One(owner, s, false).pictureJson();

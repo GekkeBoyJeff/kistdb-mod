@@ -12,6 +12,20 @@ final class CollectorTests {
 	}
 
 	static void register() {
+		// Deaths are counted by how and when: three falls in a row make a ladder grade and a hat trick
+		SelfTests.register("collector.deaths", level -> {
+			FakePlayer p = FakePlayer.get(level, new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "Faller"));
+			CollectorMod.Data d = CollectorMod.STORE.get(p);
+			long now = System.currentTimeMillis();
+			for (int i = 0; i < 3; i++) Deaths.died(p, p.damageSources().fall(), now + i * 1000L);
+			Deaths.died(p, p.damageSources().drown(), now + 5000L);
+			Catalog.fresh();
+			Achievement fall = Catalog.get("dood.val.1"), ways = Catalog.get("dood.manieren.5"), trick = Catalog.get("dood.reeks.1");
+			SelfTests.check(fall != null && fall.current(p, d) == 1 && d.deathCauses.getOrDefault("fall", 0L) == 3, "falls counted: " + d.deathCauses);
+			SelfTests.check(trick != null && trick.current(p, d) == 1, "three deaths in ten minutes: a hat trick");
+			SelfTests.check(ways != null && ways.current(p, d) == 2, "two different ways so far");
+			SelfTests.check(Catalog.get("dood.1") != null && Catalog.get("dood.werelden.1") != null, "first death and every world are there");
+		});
 		SelfTests.register("collector.switch", level -> {
 			FakePlayer p = FakePlayer.get(level);
 			var on = nl.libreria.core.ServerSetting.all().stream().filter(x -> x.fullKey().equals("collector.on")).findFirst().orElse(null);

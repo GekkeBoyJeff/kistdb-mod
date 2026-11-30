@@ -89,7 +89,7 @@ final class WaystoneCanvas {
 			return this.stone.grand && Stones.owns(this.player, this.stone);
 		}
 
-		/** On claimed land, for its owner (or an operator): open to visitors, and who has it on their list. */
+		/** On claimed land or at the spawn, for whoever placed it (or an operator): open to visitors, and who has it on their list. */
 		private boolean land() {
 			return Stones.mayOpenToVisitors(this.player, this.stone);
 		}
@@ -214,7 +214,8 @@ final class WaystoneCanvas {
 			List<Component> lore = List.of(Ui.text("Now: " + (on ? "open" : "closed"), ChatFormatting.AQUA),
 					Ui.text("Open: anyone may click it here, find it", ChatFormatting.GRAY), Ui.text("and travel on from it.", ChatFormatting.GRAY),
 					Ui.text("Closed: only who may build here can", ChatFormatting.GRAY), Ui.text("click it. Who has it on their list can", ChatFormatting.GRAY),
-					Ui.text("still travel here.", ChatFormatting.GRAY), Component.empty(), Ui.text("▸ Click: " + (on ? "close it" : "open it"), ChatFormatting.YELLOW));
+					Ui.text("still travel here.", ChatFormatting.GRAY), Component.empty(), Ui.text("Only whoever placed it can switch this.", ChatFormatting.DARK_GRAY),
+					Component.empty(), Ui.text("▸ Click: " + (on ? "close it" : "open it"), ChatFormatting.YELLOW));
 			java.util.function.Consumer<ServerPlayer> flip = p -> {
 				if (!Stones.mayOpenToVisitors(p, s)) return;
 				s.visitors = !s.visitors;

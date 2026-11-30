@@ -923,7 +923,8 @@ public final class Catalog {
 		});
 		ladder(c, "kapot", Items.STONE_PICKAXE, "Wear out %,d tools, weapons or armor", broken, 1, r(C, U), 10, "Wear and Tear",
 				100, "Tool Breaker");
-		ladder(c, "dood", Items.SKELETON_SKULL, "Die %,d times", custom("deaths"), 1, r(C, U, R, E, L), 10, "Accident Prone", 100, "Nine Lives",
+		ladder(c, "dood", Items.SKELETON_SKULL, "Die for the first time|Die %,d times", custom("deaths"), 1, r(C, C, U, R, E, L), 1,
+				"First Time for Everything", 10, "Accident Prone", 100, "Nine Lives",
 				500, "Respawn Enjoyer", 1000, "Death's Best Customer", 5000, "Frequent Dier");
 
 		// Tasting: different foods eaten, up to everything

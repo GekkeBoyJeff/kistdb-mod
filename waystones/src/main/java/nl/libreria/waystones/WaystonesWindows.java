@@ -59,7 +59,7 @@ final class WaystonesWindows {
 		w.text(Ui.text(where(s) + ". " + made, ChatFormatting.GRAY));
 		if (names) w.field("name", Ui.text("Name", ChatFormatting.WHITE), s.name, 32);
 		if (share) w.toggle("shared", Ui.text("On everyone's list (also who never found it)", ChatFormatting.WHITE), s.shared);
-		if (visitors) w.toggle("visitors", Ui.text("Open to visitors: anyone on this land may use it", ChatFormatting.WHITE), s.visitors);
+		if (visitors) w.toggle("visitors", Ui.text("Open to visitors: anyone may use it here", ChatFormatting.WHITE), s.visitors);
 		if (names && !s.village && s.owner != null) {
 			w.toggle("secret", Ui.text("Private: only " + (Stones.owns(p, s) ? "you" : s.ownerName) + " and the people "
 					+ (Stones.owns(p, s) ? "you trust" : "they trust"), ChatFormatting.WHITE), s.secret);

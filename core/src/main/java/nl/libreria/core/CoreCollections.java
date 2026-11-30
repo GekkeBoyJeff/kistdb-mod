@@ -159,6 +159,8 @@ final class CoreCollections {
 				(s, w, st) -> st.custom("traded_with_villager"), Ui::n);
 		Completion.counter("animals_bred", 70, Items.WHEAT, "Animals bred", "Every baby animal.", (s, w, st) -> st.custom("animals_bred"),
 				Ui::n);
+		Completion.counter("deaths", 85, Items.SKELETON_SKULL, "Deaths", "Every time someone died here (not a race to win).",
+				(s, w, st) -> st.custom("deaths"), Ui::n);
 		Completion.counter("raids", 90, Items.CROSSBOW, "Raids won", "Villages saved from a raid.", (s, w, st) -> st.custom("raid_win"),
 				Ui::n);
 	}

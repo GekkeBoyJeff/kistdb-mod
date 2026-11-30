@@ -101,7 +101,7 @@ public final class Libreria implements ModInitializer {
 		ServerLifecycleEvents.SERVER_STOPPED.register(s -> server = null);
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (entity instanceof ServerPlayer p) {
-				DeathRecap.onDeath(p);
+				DeathRecap.onDeath(p, source);
 				Nameplate.onDeath(p);
 			}
 		});

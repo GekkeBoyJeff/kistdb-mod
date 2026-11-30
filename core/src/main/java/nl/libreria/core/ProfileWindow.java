@@ -39,6 +39,8 @@ public final class ProfileWindow extends CanvasWindow {
 	private final List<String[]> more = new ArrayList<>();
 	private final List<Profile.Shown> shown = new ArrayList<>();
 	private final boolean showcase;
+	/** How many times they died here (on the card, right of their title). */
+	private final long deaths;
 
 	private ProfileWindow(ServerPlayer p, Players.Known who, String via, Consumer<ServerPlayer> back) {
 		super(p);
@@ -56,6 +58,7 @@ public final class ProfileWindow extends CanvasWindow {
 				Libreria.LOG.warn("Profile showcase failed", e);
 			}
 		}
+		this.deaths = stats.custom("deaths");
 		int room = this.showcase ? MAIN.length : ALL.length;
 		for (Profile.Line l : Profile.lines()) {
 			String v;
@@ -145,7 +148,12 @@ public final class ProfileWindow extends CanvasWindow {
 		Component title = title();
 		int titleColor = title != null && title.getStyle().getColor() != null ? title.getStyle().getColor().getValue() : StartWindow.MUTED;
 		String second = title != null ? title.getString().replace("✦", "").trim() : !this.who.shown().isEmpty() ? this.who.name() : "";
-		if (!second.isEmpty()) c.text(Canvas.fit(second, x1 - x0), x0, Canvas.cellY(0) + 20, title != null ? titleColor : StartWindow.MUTED);
+		// Their deaths, right of the title: a skull and how many
+		String died = Ui.n(this.deaths) + (this.deaths == 1 ? " death" : " deaths");
+		int dw = Glyphs.width(Component.literal(died)), sk = Glyphs.width(Component.literal("☠ "));
+		c.right(died, x1, Canvas.cellY(0) + 20, StartWindow.MUTED);
+		c.text("☠", x1 - dw - sk, Canvas.cellY(0) + 20, 0xD25A5A);
+		if (!second.isEmpty()) c.text(Canvas.fit(second, x1 - x0 - dw - sk - 8), x0, Canvas.cellY(0) + 20, title != null ? titleColor : StartWindow.MUTED);
 
 		int left = Canvas.cellX(1) + 4, width = Canvas.cellX(9) - Canvas.CARD_MARGIN - left;
 		// The showcase: rim and name in the rarity's colour (on your own profile an empty place says what to do)

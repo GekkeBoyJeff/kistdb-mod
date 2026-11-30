@@ -155,10 +155,23 @@ public final class Services {
 		OPEN.add(o);
 	}
 
-	/** Did the owner of this land open this block to visitors? */
+	/** Was this block opened to visitors (a waystone on claimed land or at the world's spawn)? */
 	public static boolean openToVisitors(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos) {
 		for (OpenToVisitors o : OPEN) if (o.open(level, pos)) return true;
 		return false;
+	}
+
+	/**
+	 * May this click on a block opened to visitors go ahead where the land (or the spawn) would say no? Only a click
+	 * that uses the block itself: no block in a hand (nothing gets built against it), and no sneaking with something in
+	 * hand (then Minecraft skips the block and uses the item: fire, water…).
+	 */
+	public static boolean mayClickOpen(ServerPlayer p, net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos) {
+		var main = p.getMainHandItem();
+		var off = p.getOffhandItem();
+		if (main.getItem() instanceof net.minecraft.world.item.BlockItem || off.getItem() instanceof net.minecraft.world.item.BlockItem) return false;
+		if (p.isSecondaryUseActive() && !(main.isEmpty() && off.isEmpty())) return false;
+		return openToVisitors(level, pos);
 	}
 
 	// ---------------------------------------------------------------- sterfbericht
